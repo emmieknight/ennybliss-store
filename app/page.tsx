@@ -1,66 +1,61 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from "next/link";
+import { products } from "../lib/products";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main>
+      {/* HERO */}
+      <section className="hero">
+        <div className="heroInner">
+          <div className="heroText">
+            <div className="heroKicker">New Arrivals</div>
+            <h1 className="heroTitle">Premium women’s fashion</h1>
+            <p className="heroSub">
+              Nationwide Delivery across Nigeria. Fast confirmation on WhatsApp.
+            </p>
+
+            <div className="heroRow">
+              <span className="heroBadge">Nationwide Delivery</span>
+
+              <Link href="#products" className="button heroBtn">
+                Shop Now →
+              </Link>
+            </div>
+          </div>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* PRODUCTS */}
+      <div id="products" className="container" style={{ marginTop: 18 }}>
+        <h1 className="h1">Shop New Arrivals</h1>
+        <p className="small">
+          Premium women’s fashion. Delivered nationwide across Nigeria.
+        </p>
+
+        <div className="grid">
+          {products.map((p) => (
+            <div key={p.id} className="card">
+              <img
+                src={p.image}
+                alt={p.name}
+                style={{
+                  width: "100%",
+                  height: 240,
+                  objectFit: "cover",
+                  borderRadius: 12,
+                  border: "1px solid rgba(0,0,0,0.08)",
+                }}
+              />
+              <div style={{ marginTop: 10, fontWeight: 800 }}>{p.name}</div>
+              <div className="price">₦{p.priceNgn.toLocaleString()}</div>
+
+              <Link className="button" href={`/product/${p.id}`}>
+                View & Add to Cart →
+              </Link>
+            </div>
+          ))}
         </div>
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }
